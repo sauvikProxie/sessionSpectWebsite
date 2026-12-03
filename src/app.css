@@ -1,0 +1,44 @@
+@font-face { font-family: "BDO Grotesk Variable"; src: url("/fonts/bdo-grotesk.woff2") format("woff2"); font-style: normal; font-weight: 1000; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+
+:root {
+  --ink: #04303b;
+  --body: #3b3939;
+  --sand: #e3e4d4;
+  --mist: #f2f3ee;
+  --lime: #e7f352;
+  --white: #ffffff;
+  --radius-pill: 42px;
+  --pad: 60px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: "BDO Grotesk Variable", sans-serif;
+  font-weight: 1000;
+  font-variation-settings: "wght" 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p { margin: 0; font-weight: inherit; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+section[id] { scroll-margin-top: 0; }
+
+.container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+@media (max-width: 1199px) { :root { --pad: 30px; } }
+@media (max-width: 767px) { :root { --pad: 20px; } }
+
+.label { font-size: 20px; line-height: 32px; letter-spacing: -0.02em; color: var(--ink); }
+.h2 { font-size: 52px; line-height: 62.4px; letter-spacing: -0.06em; color: var(--ink); }
+.section { padding: 120px 0; }
+@media (max-width: 1199px) { .h2 { font-size: 44px; line-height: 1.2; } .section { padding: 90px 0; } }
+@media (max-width: 767px) { .h2 { font-size: 34px; letter-spacing: -0.05em; } .section { padding: 64px 0; } .label { font-size: 18px; } }
