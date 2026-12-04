@@ -1,48 +1,72 @@
 <script>
   import Arrow from './Arrow.svelte';
+  import SplitWords from './SplitWords.svelte';
+  import { reveal } from './motion.js';
 
   let name = $state('');
   let email = $state('');
   let message = $state('');
   let sent = $state(false);
+  let touched = $state(false);
 
-  const valid = $derived(name.trim() && /^\S+@\S+\.\S+$/.test(email.trim()) && message.trim());
+  const emailOk = $derived(/^\S+@\S+\.\S+$/.test(email.trim()));
+  const valid = $derived(name.trim() && emailOk && message.trim());
 
   function submit(e) {
     e.preventDefault();
+    touched = true;
     if (!valid) return;
     // No backend is wired up: replace this with a call to your form endpoint.
     sent = true;
+  }
+
+  function reset() {
     name = email = message = '';
+    touched = false;
+    sent = false;
   }
 </script>
 
 <section id="contact" class="section">
   <div class="container grid">
     <div class="text">
-      <p class="label">Contact Us</p>
-      <h2 class="h2">Let’s make planting more transparent.</h2>
-      <p class="copy">Tell us about your planting programme, verification needs, or operational goals. Our team will get back to you to discuss how SessionSpect can support your forestry operations.</p>
+      <p class="label" use:reveal>Contact Us</p>
+      <h2 class="h2" use:reveal={{ variant: 'words', delay: 100 }}><SplitWords text={'Let’s make planting\nmore transparent.'} /></h2>
+      <p class="copy" use:reveal={{ delay: 250 }}>Tell us about your planting programme, verification needs, or operational goals. Our team will get back to you to discuss how SessionSpect can support your forestry operations.</p>
+      <a class="mail" href="mailto:enquiries@norrspect.com" use:reveal={{ delay: 350 }}>
+        <span class="mi"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3.5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.4" /><path d="m3 5 6 4.5L15 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg></span>
+        enquiries@norrspect.com
+      </a>
     </div>
 
-    <form onsubmit={submit} novalidate>
-      <label>
-        <span>Full name</span>
-        <input type="text" name="name" placeholder="Your name" autocomplete="name" bind:value={name} />
-      </label>
-      <label>
-        <span>Work email</span>
-        <input type="email" name="email" placeholder="you@company.com" autocomplete="email" bind:value={email} />
-      </label>
-      <label>
-        <span>How can we help?</span>
-        <textarea name="message" placeholder="Share a few details about your project…" bind:value={message}></textarea>
-      </label>
-      <button type="submit" class:ready={valid} aria-disabled={!valid}>
-        <span>Send your message</span><Arrow />
-      </button>
-      {#if sent}<p class="ok" role="status">Thanks! Your message has been sent.</p>{/if}
-    </form>
+    <div class="card" use:reveal={{ variant: 'scale', delay: 150 }}>
+      {#if sent}
+        <div class="done" role="status">
+          <span class="tick"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="m7 14.5 4.8 4.8L21 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <h3>Thanks, {name.trim().split(' ')[0]}!</h3>
+          <p>Your message is on its way. Our team will get back to you at <strong>{email.trim()}</strong>.</p>
+          <button type="button" class="ghost" onclick={reset}>Send another message</button>
+        </div>
+      {:else}
+        <form onsubmit={submit} novalidate>
+          <label class:err={touched && !name.trim()}>
+            <span>Full name</span>
+            <input type="text" name="name" placeholder="Your name" autocomplete="name" bind:value={name} />
+          </label>
+          <label class:err={touched && !emailOk}>
+            <span>Work email {#if touched && !emailOk}<em>Enter a valid email</em>{/if}</span>
+            <input type="email" name="email" placeholder="you@company.com" autocomplete="email" bind:value={email} />
+          </label>
+          <label class:err={touched && !message.trim()}>
+            <span>How can we help?</span>
+            <textarea name="message" placeholder="Share a few details about your project…" bind:value={message}></textarea>
+          </label>
+          <button type="submit" class="send" class:ready={valid}>
+            <span>Send your message</span><Arrow />
+          </button>
+        </form>
+      {/if}
+    </div>
   </div>
 </section>
 
@@ -51,24 +75,46 @@
   .grid { display: grid; grid-template-columns: 520px 558px; column-gap: 73px; align-items: center; }
   .h2 { margin-top: 20px; }
   .copy { margin-top: 20px; font-size: 16px; line-height: 25.6px; color: var(--ink); }
-  form { padding: 35px; background: var(--white); border-radius: 20px; display: flex; flex-direction: column; gap: 18px; }
+  .mail { margin-top: 28px; display: inline-flex; align-items: center; gap: 12px; font-size: 18px; color: var(--ink); }
+  .mi { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--white); transition: background-color 0.3s var(--ease), transform 0.4s var(--ease-out); }
+  .mail:hover .mi { background: var(--lime); transform: rotate(-8deg); }
+
+  .card { padding: 35px; background: var(--white); border-radius: 20px; box-shadow: var(--shadow-soft); }
+  form { display: flex; flex-direction: column; gap: 18px; }
   label { display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 25.6px; color: var(--ink); }
-  input, textarea { display: block; height: 50px;
-    width: 100%; padding: 14px 16px; border: 1px solid rgba(12, 54, 59, 0.16); border-radius: 12px;
-    background: rgba(255, 255, 255, 0.72); font-family: "Manrope", sans-serif; font-weight: 400; font-size: 16px; line-height: 1.4;
-    letter-spacing: 0; color: var(--ink); outline: none; transition: border-color 0.2s ease;
+  label > span { display: flex; justify-content: space-between; gap: 12px; }
+  em { font-style: normal; font-size: 13px; color: #b3261e; }
+  input, textarea {
+    display: block; height: 50px; width: 100%; padding: 14px 16px; border: 1px solid rgba(12, 54, 59, 0.16); border-radius: 12px;
+    background: var(--mist); font-family: "Manrope", sans-serif; font-weight: 400; font-size: 16px; line-height: 1.4;
+    letter-spacing: 0; color: var(--ink); outline: none;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
   }
   textarea { height: 128px; resize: vertical; }
   input::placeholder, textarea::placeholder { color: rgba(12, 54, 59, 0.48); }
-  input:focus, textarea:focus { border-color: var(--ink); }
-  button {
-    align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; height: 50px; padding: 0 28px;
+  input:hover, textarea:hover { border-color: rgba(12, 54, 59, 0.32); }
+  input:focus, textarea:focus { border-color: var(--ink); background: var(--white); box-shadow: 0 0 0 4px rgba(231, 243, 82, 0.75); }
+  .err input, .err textarea { border-color: #b3261e; }
+
+  .send {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; height: 50px; padding: 0 28px; cursor: pointer;
     border: 0; border-radius: var(--radius-pill); background: var(--lime); color: var(--ink); font-size: 16px; line-height: 25.6px;
-    cursor: not-allowed; opacity: 0.5; transition: opacity 0.2s ease;
+    opacity: 0.55; transition: opacity 0.3s var(--ease), background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
   }
-  button.ready { cursor: pointer; opacity: 1; }
-  .ok { font-size: 16px; color: var(--ink); }
+  .send.ready { opacity: 1; }
+  .send.ready:hover { background: var(--ink); color: var(--lime); transform: translateY(-2px); }
+
+  .done { min-height: 433px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; animation: pop 0.7s var(--ease-out); }
+  .tick { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--ink); margin-bottom: 8px; }
+  .tick path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 0.6s var(--ease-out) 0.25s forwards; }
+  .done h3 { font-size: 32px; line-height: 1.2; letter-spacing: -0.06em; }
+  .done p { font-size: 16px; line-height: 25.6px; color: var(--body); max-width: 400px; }
+  .done strong { font-weight: inherit; color: var(--ink); }
+  .ghost { margin-top: 10px; padding: 12px 20px; border-radius: var(--radius-pill); border: 1px solid rgba(4, 48, 59, 0.2); background: none; cursor: pointer; transition: background-color 0.3s var(--ease); }
+  .ghost:hover { background: var(--mist); }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
 
   @media (max-width: 1199px) { .grid { grid-template-columns: 1fr; row-gap: 40px; } }
-  @media (max-width: 767px) { form { padding: 24px; } }
+  @media (max-width: 767px) { .card { padding: 24px; } .done { min-height: 360px; } }
 </style>
