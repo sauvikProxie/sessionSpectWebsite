@@ -32,7 +32,7 @@
 
 <section class="on-dark">
   <div class="bgwrap" aria-hidden="true">
-    <img class="bg" src="/images/cta-bg.png" alt="" loading="lazy" use:parallax={{ speed: -0.12, scale: 1.2 }} />
+    <img class="bg" src="{import.meta.env.BASE_URL}images/cta-bg.png" alt="" loading="lazy" use:parallax={{ speed: -0.12, scale: 1.2 }} />
   </div>
   <div class="overlay"></div>
 
@@ -45,7 +45,7 @@
   <footer use:reveal={{ delay: 100 }}>
     <div class="top">
       <div class="brand">
-        <a href="#home"><img src="/images/logo-footer.png" alt="SessionSpect" width="161" height="47" /></a>
+        <a href="#home"><img src="{import.meta.env.BASE_URL}images/logo-footer.png" alt="SessionSpect" width="161" height="47" /></a>
         <p class="tagline">Transforming forestry through verified planting information and operational transparency.</p>
         <a class="mail" href="mailto:enquiries@norrspect.com">enquiries@norrspect.com</a>
       </div>

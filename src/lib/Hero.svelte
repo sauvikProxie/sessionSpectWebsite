@@ -16,7 +16,7 @@
 
 <section id="home" class="on-dark" use:heroScroll>
   <div class="media">
-    <video class="bg" autoplay muted loop playsinline poster="/images/hero-bg.png" src="/video/hero.mp4"></video>
+    <video class="bg" autoplay muted loop playsinline poster="{import.meta.env.BASE_URL}images/hero-bg.png" src="{import.meta.env.BASE_URL}video/hero.mp4"></video>
   </div>
   <div class="overlay"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -30,7 +30,7 @@
     <div class="bottom">
       <div class="card" use:reveal={{ variant: 'up', delay: 650 }}>
         <div class="thumb">
-          <video autoplay muted loop playsinline poster="/images/planting-marker.png" src="/video/hero.mp4"></video>
+          <video autoplay muted loop playsinline poster="{import.meta.env.BASE_URL}images/planting-marker.png" src="{import.meta.env.BASE_URL}video/hero.mp4"></video>
           <span class="live"><i></i>Live</span>
         </div>
         <h3>Verified Planting</h3>

@@ -56,7 +56,7 @@
 
 <header class="wrap" class:scrolled class:hidden>
   <nav>
-    <a class="logo" href="#home" aria-label="SessionSpect home"><img src="/images/logo.png" alt="SessionSpect" width="152" height="50" /></a>
+    <a class="logo" href="#home" aria-label="SessionSpect home"><img src="{import.meta.env.BASE_URL}images/logo.png" alt="SessionSpect" width="152" height="50" /></a>
 
     <ul class="links">
       {#if indicator}

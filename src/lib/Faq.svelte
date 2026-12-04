@@ -40,7 +40,7 @@
         {/each}
       </ul>
       <figure class="photo" use:reveal={{ variant: 'clip', delay: 200 }}>
-        <img src="/images/planting-marker.png" alt="Planting marker in the forest" loading="lazy" use:parallax={{ speed: -0.06, scale: 1.15 }} />
+        <img src="{import.meta.env.BASE_URL}images/planting-marker.png" alt="Planting marker in the forest" loading="lazy" use:parallax={{ speed: -0.06, scale: 1.15 }} />
       </figure>
     </div>
   </div>

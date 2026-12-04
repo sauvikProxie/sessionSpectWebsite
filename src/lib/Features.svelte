@@ -12,12 +12,12 @@
 
       <div class="stats">
         <div class="stat" use:reveal={{ delay: 300 }}>
-          <span class="icon"><img src="/images/icon-plant.svg" alt="" width="28" height="30" /></span>
+          <span class="icon"><img src="{import.meta.env.BASE_URL}images/icon-plant.svg" alt="" width="28" height="30" /></span>
           <h3 use:countUp={{ to: 100, suffix: '%' }}>100%</h3>
           <p>Every verified planting creates a permanent digital record with GPS, project information, and verification history.</p>
         </div>
         <div class="stat" use:reveal={{ delay: 420 }}>
-          <span class="icon"><img src="/images/icon-tools.svg" alt="" width="28" height="28" /></span>
+          <span class="icon"><img src="{import.meta.env.BASE_URL}images/icon-tools.svg" alt="" width="28" height="28" /></span>
           <h3 use:countUp={{ to: 55, suffix: '%' }}>55%</h3>
           <p>Interactive dashboards and mapping provide complete visibility into planting progress and project performance.</p>
         </div>
@@ -25,7 +25,7 @@
     </div>
 
     <figure class="photo" use:reveal={{ variant: 'clip', delay: 150 }}>
-      <img src="/images/planting-marker.png" alt="Planting marker" loading="lazy" use:parallax={{ speed: -0.08, scale: 1.18 }} />
+      <img src="{import.meta.env.BASE_URL}images/planting-marker.png" alt="Planting marker" loading="lazy" use:parallax={{ speed: -0.08, scale: 1.18 }} />
       <figcaption>
         <span class="check"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="m3 7.4 2.6 2.6L11 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
         <span><strong>Planting verified</strong><small>GPS · project · field record</small></span>
