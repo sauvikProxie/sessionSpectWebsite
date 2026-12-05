@@ -2,7 +2,11 @@
   import Arrow from './Arrow.svelte';
   import SplitWords from './SplitWords.svelte';
   import { reveal } from './motion.js';
-  import { submitEnquiry, LIMITS } from '../enquiries/api.js';
+
+  // Enquiries are emailed to this address via FormSubmit (https://formsubmit.co) — no backend needed.
+  // The first submission sends an activation email to this address; click its link once to start receiving.
+  const RECIPIENT = 'enquiries@norrspect.com';
+  const LIMITS = { name: 120, email: 200, message: 5000 };
 
   let name = $state('');
   let email = $state('');
@@ -27,7 +31,21 @@
     }
     sending = true;
     try {
-      await submitEnquiry({ name, email, message });
+      const res = await fetch(`https://formsubmit.co/ajax/${RECIPIENT}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          _replyto: email.trim(),
+          _subject: `New SessionSpect enquiry from ${name.trim()}`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `Request failed (${res.status})`);
       sent = true;
     } catch (err) {
       console.error(err);
