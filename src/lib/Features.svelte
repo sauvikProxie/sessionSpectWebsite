@@ -50,7 +50,7 @@
   .stat h3 { margin-top: 20px; font-size: 32px; line-height: 38.4px; letter-spacing: -0.06em; color: var(--ink); }
   .stat p { margin-top: 20px; font-size: 16px; line-height: 25.6px; color: var(--body); }
 
-  .photo { position: relative; margin: 0; width: 673px; height: 680px; border-radius: 20px; overflow: hidden; background: var(--ink); }
+  .photo { position: relative; margin: 0; width: 100%; height: 680px; border-radius: 20px; overflow: hidden; background: var(--ink); }
   .photo img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
   figcaption {
     position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px;
@@ -63,6 +63,12 @@
   figcaption strong { display: block; font-weight: inherit; font-size: 15px; line-height: 1.3; color: var(--ink); }
   figcaption small { display: block; font-size: 12px; line-height: 1.4; color: var(--body); }
 
+  /* small desktops: a fixed 673px photo leaves too little room for the heading + stats */
+  @media (min-width: 1200px) and (max-width: 1439px) {
+    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+    .text { padding-right: 0; }
+    .stat { width: auto; flex: 1; }
+  }
   @media (max-width: 1199px) {
     .grid { grid-template-columns: 1fr; gap: 48px; }
     .text { padding-right: 0; }

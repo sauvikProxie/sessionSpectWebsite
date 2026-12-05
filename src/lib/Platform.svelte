@@ -4,9 +4,9 @@
   import { reveal, parallax } from './motion.js';
 
   const cards = [
-    { cls: 'c1', speed: 0.05, img: '/images/card-verification.png', title: 'Plant Verification', text: 'Verify every planting with GPS, project details, and digital records', tags: ['GPS Tracking', 'Verified Records'] },
-    { cls: 'c2', speed: 0.025, img: '/images/card-dashboard.png', title: 'Operational Dashboard', text: 'Monitor planting progress, contractor productivity, and project performance from one centralized dashboard.', tags: ['Live Progress', 'Project Analytics'] },
-    { cls: 'c3', speed: 0, img: '/images/card-mapping.png', title: 'Interactive Mapping', text: 'Visualize planting locations, project coverage, completed areas, and operational progress on interactive maps.', tags: ['Geospatial Data', 'Project Visibility'] }
+    { cls: 'c1', speed: 0.05, img: 'images/card-verification.png', title: 'Plant Verification', text: 'Verify every planting with GPS, project details, and digital records', tags: ['GPS Tracking', 'Verified Records'] },
+    { cls: 'c2', speed: 0.025, img: 'images/card-dashboard.png', title: 'Operational Dashboard', text: 'Monitor planting progress, contractor productivity, and project performance from one centralized dashboard.', tags: ['Live Progress', 'Project Analytics'] },
+    { cls: 'c3', speed: 0, img: 'images/card-mapping.png', title: 'Interactive Mapping', text: 'Visualize planting locations, project coverage, completed areas, and operational progress on interactive maps.', tags: ['Geospatial Data', 'Project Visibility'] }
   ];
 </script>
 
@@ -22,10 +22,9 @@
       {#each cards as c, i}
         <div class="cell {c.cls}" use:parallax={{ speed: c.speed, desktopOnly: true }}>
           <article use:reveal={{ delay: 150 + i * 140 }}>
-            <img src={c.img} alt="" loading="lazy" />
+            <img src={import.meta.env.BASE_URL + c.img} alt="" loading="lazy" />
             <div class="shade"></div>
             <div class="content">
-              <span class="idx">0{i + 1}</span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
             </div>
@@ -61,7 +60,6 @@
   }
   article:hover::after { box-shadow: inset 0 0 0 2px rgba(231, 243, 82, 0.85); }
   .content { position: relative; padding: 24px 24px 0; }
-  .idx { position: absolute; top: 24px; right: 24px; font-size: 14px; color: rgba(255, 255, 255, 0.55); letter-spacing: 0; }
   h3 { font-size: 32px; line-height: 38.4px; letter-spacing: -0.06em; color: var(--white); }
   .content p { margin-top: 20px; font-size: 16px; line-height: 25.6px; color: var(--sand); max-width: 280px; }
   .tags { position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; flex-wrap: wrap; gap: 13px 12px; }
@@ -72,6 +70,10 @@
   article:hover .tags li { background: var(--lime); }
   article:hover .tags li:nth-child(2) { transition-delay: 60ms; }
 
+  @media (min-width: 1200px) and (max-width: 1439px) {
+    .head .h2 { font-size: 44px; line-height: 52.8px; }
+    .c1 { height: 330px; } .c2 { height: 400px; }
+  }
   @media (max-width: 1199px) {
     .head { position: static; width: auto; margin-bottom: 48px; }
     .cards { grid-template-columns: 1fr; min-height: 0; }

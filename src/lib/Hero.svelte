@@ -39,7 +39,7 @@
 
       <div class="side" use:reveal={{ variant: 'up', delay: 800 }}>
         <p>SessionSpect transforms verified planting activities into reliable operational information for smarter forestry decisions.</p>
-        <Button href="#contact" label="Ger started" />
+        <Button href="#contact" label="Get started" />
       </div>
     </div>
   </div>
@@ -94,7 +94,7 @@
   .card h3 { font-size: 18px; line-height: 28.8px; letter-spacing: -0.02em; margin-bottom: 6px; }
   .card p { font-size: 14px; line-height: 21px; color: var(--sand); letter-spacing: -0.02em; }
   .side { width: 350px; display: flex; flex-direction: column; align-items: flex-start; gap: 25px; }
-  .side p { width: 362px; font-size: 18px; line-height: 28.8px; color: var(--mist); }
+  .side p { font-size: 18px; line-height: 28.8px; color: var(--mist); }
 
   .cue {
     position: absolute; left: 50%; bottom: 32px; z-index: 1; margin-left: -30px; width: 60px;

@@ -2,28 +2,46 @@
   import Arrow from './Arrow.svelte';
   import SplitWords from './SplitWords.svelte';
   import { reveal } from './motion.js';
+  import { submitEnquiry, LIMITS } from '../enquiries/api.js';
 
   let name = $state('');
   let email = $state('');
   let message = $state('');
   let sent = $state(false);
   let touched = $state(false);
+  let sending = $state(false);
+  let error = $state('');
+  let trap = $state(''); // honeypot: real people never see or fill this field
 
   const emailOk = $derived(/^\S+@\S+\.\S+$/.test(email.trim()));
   const valid = $derived(name.trim() && emailOk && message.trim());
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     touched = true;
-    if (!valid) return;
-    // No backend is wired up: replace this with a call to your form endpoint.
-    sent = true;
+    if (!valid || sending) return;
+    error = '';
+    if (trap) {
+      sent = true; // silently drop bot submissions
+      return;
+    }
+    sending = true;
+    try {
+      await submitEnquiry({ name, email, message });
+      sent = true;
+    } catch (err) {
+      console.error(err);
+      error = 'Sorry, your message couldn’t be sent. Please try again, or email us directly.';
+    } finally {
+      sending = false;
+    }
   }
 
   function reset() {
     name = email = message = '';
     touched = false;
     sent = false;
+    error = '';
   }
 </script>
 
@@ -51,18 +69,20 @@
         <form onsubmit={submit} novalidate>
           <label class:err={touched && !name.trim()}>
             <span>Full name</span>
-            <input type="text" name="name" placeholder="Your name" autocomplete="name" bind:value={name} />
+            <input type="text" name="name" placeholder="Your name" autocomplete="name" maxlength={LIMITS.name} bind:value={name} />
           </label>
           <label class:err={touched && !emailOk}>
             <span>Work email {#if touched && !emailOk}<em>Enter a valid email</em>{/if}</span>
-            <input type="email" name="email" placeholder="you@company.com" autocomplete="email" bind:value={email} />
+            <input type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength={LIMITS.email} bind:value={email} />
           </label>
           <label class:err={touched && !message.trim()}>
             <span>How can we help?</span>
-            <textarea name="message" placeholder="Share a few details about your project…" bind:value={message}></textarea>
+            <textarea name="message" placeholder="Share a few details about your project…" maxlength={LIMITS.message} bind:value={message}></textarea>
           </label>
-          <button type="submit" class="send" class:ready={valid}>
-            <span>Send your message</span><Arrow />
+          <label class="trap" aria-hidden="true">Company <input type="text" name="company" tabindex="-1" autocomplete="off" bind:value={trap} /></label>
+          {#if error}<p class="fail" role="alert">{error}</p>{/if}
+          <button type="submit" class="send" class:ready={valid} class:busy={sending} disabled={sending} aria-busy={sending}>
+            <span>{sending ? 'Sending…' : 'Send your message'}</span>{#if sending}<i class="spin" aria-hidden="true"></i>{:else}<Arrow />{/if}
           </button>
         </form>
       {/if}
@@ -72,7 +92,7 @@
 
 <style>
   section { background: var(--sand); }
-  .grid { display: grid; grid-template-columns: 520px 558px; column-gap: 73px; align-items: center; }
+  .grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 558px); column-gap: clamp(40px, 5vw, 73px); align-items: center; }
   .h2 { margin-top: 20px; }
   .copy { margin-top: 20px; font-size: 16px; line-height: 25.6px; color: var(--ink); }
   .mail { margin-top: 28px; display: inline-flex; align-items: center; gap: 12px; font-size: 18px; color: var(--ink); }
@@ -102,6 +122,11 @@
     opacity: 0.55; transition: opacity 0.3s var(--ease), background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
   }
   .send.ready { opacity: 1; }
+  .send.busy { cursor: progress; transform: none; }
+  .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .fail { margin-top: -4px; padding: 12px 14px; border-radius: 12px; background: #fbeceb; color: #8c1d18; font-size: 14px; line-height: 1.5; }
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .send.ready:hover { background: var(--ink); color: var(--lime); transform: translateY(-2px); }
 
   .done { min-height: 433px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; animation: pop 0.7s var(--ease-out); }

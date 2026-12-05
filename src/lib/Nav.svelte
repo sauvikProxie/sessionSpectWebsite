@@ -24,6 +24,10 @@
     return el ? { x: el.offsetLeft, w: el.offsetWidth } : null;
   });
 
+  // Keep the bar visible while a nav click smooth-scrolls the page, so it doesn't vanish under the cursor.
+  let pinUntil = 0;
+  const pin = () => (pinUntil = performance.now() + 1400);
+
   onMount(() => {
     let lastY = window.scrollY;
     const bump = () => measure++;
@@ -34,7 +38,10 @@
       const y = window.scrollY;
       scrolled = y > 40;
       // hide while scrolling down, reveal on any upward scroll
-      if (Math.abs(y - lastY) > 6) {
+      if (performance.now() < pinUntil) {
+        hidden = false;
+        lastY = y;
+      } else if (Math.abs(y - lastY) > 6) {
         hidden = y > lastY && y > window.innerHeight * 0.8 && !open;
         lastY = y;
       }
@@ -60,11 +67,11 @@
 
     <ul class="links">
       {#if indicator}
-        <span class="indicator" style="transform: translateX({indicator.x}px); width: {indicator.w}px"></span>
+        <li class="indicator" aria-hidden="true" style="transform: translateX({indicator.x}px); width: {indicator.w}px"></li>
       {/if}
       {#each links as l, i}
         <li>
-          <a bind:this={linkEls[i]} href="#{l.id}" class:active={active === l.id} aria-current={active === l.id ? 'true' : undefined}>{l.label}</a>
+          <a bind:this={linkEls[i]} href="#{l.id}" class:active={active === l.id} aria-current={active === l.id ? 'true' : undefined} onclick={pin}>{l.label}</a>
         </li>
       {/each}
     </ul>
@@ -80,7 +87,7 @@
   <div class="mobile" class:open inert={!open}>
     <ul>
       {#each links as l, i}
-        <li style="--i:{i}"><a href="#{l.id}" class:active={active === l.id} onclick={() => (open = false)}>{l.label}</a></li>
+        <li style="--i:{i}"><a href="#{l.id}" class:active={active === l.id} onclick={() => { open = false; pin(); }}>{l.label}</a></li>
       {/each}
     </ul>
   </div>

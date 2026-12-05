@@ -63,7 +63,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .reveal-clip.in { clip-path: inset(0 0 0 0 round 20px); }
 
 /* word-by-word headings (lib/SplitWords.svelte) */
-.sw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.sw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.14em 0.28em 0.04em; margin: -0.04em -0.14em -0.28em -0.04em; }
 .sw-i { display: inline-block; transform: translate3d(0, 105%, 0); transition: transform 1s var(--ease-out) calc(var(--delay, 0ms) + var(--i) * 45ms); }
 .reveal-words.in .sw-i { transform: none; }
 

@@ -7,13 +7,14 @@
     { label: 'Home', href: '#home' },
     { label: 'About us', href: '#about' },
     { label: 'Our solutions', href: '#our-solutions' },
-    { label: 'Our services', href: '#service' }
+    { label: 'Our services', href: '#feature-section' }
   ];
+  // The page has no dedicated team/testimonial sections; these mirror the header nav targets.
   const nav = [
-    { label: 'Our team', href: '#team' },
-    { label: 'Testimonial', href: '#testimonial' },
+    { label: 'Our team', href: '#about' },
+    { label: 'Testimonial', href: '#faq-section' },
     { label: 'Faqs', href: '#faq-section' },
-    { label: 'Contact us', href: './' }
+    { label: 'Contact us', href: '#contact' }
   ];
   const social = [
     { label: 'Facebook', href: 'https://facebook.com' },
@@ -39,7 +40,7 @@
   <div class="cta">
     <p class="label" use:reveal>Join us</p>
     <h2 class="h2" use:reveal={{ variant: 'words', delay: 100 }}><SplitWords text={'Ready to digitize your\nplanting operations?'} /></h2>
-    <div use:reveal={{ delay: 350 }}><Button href="#contact" label="Ger started" /></div>
+    <div use:reveal={{ delay: 350 }}><Button href="#contact" label="Get started" /></div>
   </div>
 
   <footer use:reveal={{ delay: 100 }}>
